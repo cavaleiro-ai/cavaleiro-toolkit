@@ -1,0 +1,48 @@
+name: Improvement or feature
+description: Suggest an improvement to an existing prompt, guide, template, or script.
+title: "[Improvement]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good proposals describe a **real problem** first, then the smallest change that solves it.
+        To propose a brand-new prompt or tool guide, use the "New prompt or tool guide" form instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard, confusing, slow, or risky today? Who hits it, and when?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest change that would solve it. Name the files you expect to touch.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, including "do nothing", and why they are worse.
+  - type: textarea
+    id: verification
+    attributes:
+      label: How would we verify it?
+      description: The check, command, or observable behavior that proves the change works.
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Toolkit principles
+      description: The toolkit keeps a few contracts. Please confirm the proposal respects them.
+      options:
+        - label: It stays portable across clients (Claude Code, Codex) and adds no personal model, provider, or credential.
+          required: true
+        - label: It adds no Git hooks, push blockers, or branch/worktree requirements.
+          required: true
+        - label: It does not add an application or product dependencies at the repository root.
+          required: true

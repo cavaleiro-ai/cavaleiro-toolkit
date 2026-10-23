@@ -1,0 +1,53 @@
+name: New prompt or tool guide
+description: Propose a new copy-paste prompt (docs/prompts) or a new tool guide (docs/tools).
+title: "[New]: "
+labels: ["new-content", "triage"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - New prompt (docs/prompts)
+        - New tool guide (docs/tools)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Working title
+      placeholder: "Prompt 19 — Accessibility audit"
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task it automates or tool it covers
+      description: For a prompt, the job the agent performs. For a tool, what it is, its type (plugin, MCP server, CLI, skill), and its upstream source.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs in the toolkit
+      description: Which existing prompts or guides does it complement? Why is it not covered today?
+    validations:
+      required: true
+  - type: textarea
+    id: guardrails
+    attributes:
+      label: Guardrails
+      description: What must the agent never do while running it (publish, push, weaken checks, send secrets, change providers…)? How does it prove success?
+    validations:
+      required: true
+  - type: checkboxes
+    id: contract
+    attributes:
+      label: Content contract
+      options:
+        - label: Written in English (only the README has translations).
+          required: true
+        - label: Follows the structure of existing prompts (When to use, Why it works, placeholders, Shortcut, prompt block, Usage example, How to verify success, Tips) or the "At a glance" block of tool guides.
+          required: true
+        - label: Cites current official sources; no copied third-party content beyond short attributed quotes.
+          required: true

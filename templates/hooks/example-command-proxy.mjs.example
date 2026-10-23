@@ -1,0 +1,28 @@
+// Example PreToolUse (Bash) hook — a SAFE, FAIL-OPEN starting point.
+//
+// Copy to `.claude/hooks/example-command-proxy.mjs` (drop the `.example`
+// suffix) next to `hook-io.mjs`, then customize. As shipped it does nothing
+// but allow the command: it reads the event defensively and exits 0, so a bug
+// in this hook can never block your session.
+//
+// A PreToolUse hook can observe — and, if you choose, annotate — a tool call
+// before it runs. This template only observes. To change behavior, read the
+// client's hooks reference and emit the documented JSON on stdout.
+//
+// For command-output compression, prefer official RTK (docs/tools/03). Do not
+// register this example proxy for that purpose.
+
+import { readStdinRaw, parseHookEvent } from "./hook-io.mjs";
+
+const event = parseHookEvent(readStdinRaw());
+if (event === null) {
+  // Malformed or empty payload: never block the session.
+  process.exit(0);
+}
+
+// Example (disabled): observe the Bash command without altering it.
+// const command = event?.tool_input?.command ?? "";
+// process.stderr.write(`[command-proxy] ${command.length} chars\n`);
+
+// Allow the tool call to proceed unchanged.
+process.exit(0);

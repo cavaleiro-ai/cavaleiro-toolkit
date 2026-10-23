@@ -1,0 +1,9 @@
+# Normalize text to LF in the repository so Windows checkouts with
+# core.autocrlf do not introduce CRLF into prompts, templates, or scripts.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary

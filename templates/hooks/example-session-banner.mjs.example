@@ -1,0 +1,20 @@
+// Example SessionStart hook — a SAFE, FAIL-OPEN starting point.
+//
+// Copy to `.claude/hooks/example-session-banner.mjs` (drop the `.example`
+// suffix) next to `hook-io.mjs`. It prints a short banner to stderr when a
+// session starts. Fail-open: any problem just exits 0, so the session always
+// starts regardless of this hook.
+
+import { readStdinRaw, parseHookEvent } from "./hook-io.mjs";
+
+try {
+  // SessionStart may provide an event payload; we parse it defensively but do
+  // not depend on it.
+  parseHookEvent(readStdinRaw());
+  const now = new Date().toISOString().replace("T", " ").slice(0, 16);
+  process.stderr.write(`\n⚔  Cavaleiro Toolkit — session started ${now}\n\n`);
+} catch {
+  // Never block the session because of a banner.
+}
+
+process.exit(0);

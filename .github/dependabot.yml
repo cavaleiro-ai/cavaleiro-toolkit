@@ -1,0 +1,13 @@
+# Keeps the commit-pinned GitHub Actions in the validation workflow current.
+# The toolkit has no root package.json, so only the actions ecosystem applies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    labels:
+      - dependencies
+      - ci

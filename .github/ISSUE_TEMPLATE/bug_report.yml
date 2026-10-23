@@ -1,0 +1,92 @@
+name: Bug report
+description: A prompt, guide, template, or validation script does not behave as documented.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please **do not** paste secrets, tokens, private URLs, or proprietary code.
+        Security issues must be reported privately — see [SECURITY.md](https://github.com/cavaleiro-ai/cavaleiro-toolkit/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the toolkit is affected?
+      options:
+        - Prompt (docs/prompts)
+        - Tool guide (docs/tools)
+        - Core guide (docs/00-07)
+        - Template (templates/)
+        - ESLint rules (templates/eslint)
+        - Validation scripts / CI (scripts/, .github/)
+        - README / translations
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File(s)
+      description: Path(s) of the affected file(s), with line numbers if possible.
+      placeholder: docs/prompts/12-existing-project-setup.md:42
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, and what did the agent, template, or script do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact prompt or command you ran, in order.
+      placeholder: |
+        1. Opened Claude Code in an empty directory
+        2. Pasted the prompt 11 shortcut
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Agent client
+      options:
+        - Claude Code
+        - Codex
+        - Other (describe below)
+        - Not applicable (script/template only)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, package manager, and toolkit commit or release.
+      placeholder: "Windows 11, Node 24.15.0, npm 11, cavaleiro-toolkit v1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Command output or validator messages. Redact anything sensitive. This is rendered as code.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed secrets, tokens, and private data from this report.
+          required: true
